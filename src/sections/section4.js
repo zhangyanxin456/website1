@@ -14,49 +14,105 @@ const GALLERY_IMAGES = [
   'https://static.onew.design/1774511386799_onew.webp',
 ]
 
-export function initSection4() {
-  const canvas = document.getElementById('fan-canvas')
-  if (!canvas) return
+const GALLERY_TITLES = [
+  '高端网站建设 —— 哈斯自动数控机械',
+  '智造驱动 · 数控先锋',
+  '可持续制造视觉系统',
+  '工业品牌官网重构',
+  '精密加工体验设计',
+  '产线数字化叙事',
+  '全球经销商门户',
+  '环保主题视觉延展',
+]
 
-  const ctx = canvas.getContext('2d')
-  let currentIdx = 0
-  let fanAngle = 0
-  let targetFan = Math.PI * 2
-  const images = []
-  let animating = true
+const TITLE_LINE_H = 48
+const CENTER_SLOT = 2
 
-  function resize() {
-    canvas.width  = window.innerWidth
-    canvas.height = window.innerHeight
-  }
-  resize()
-  window.addEventListener('resize', resize)
+function getImageStageSize() {
+  const vmin = Math.min(window.innerWidth, window.innerHeight)
+  return Math.min(vmin * 0.72, 640)
+}
 
-  // Preload
+function getImageSlotH() {
+  return getImageStageSize() * 0.22 + 18
+}
+
+function trackYForIndex(i) {
+  return (CENTER_SLOT - i) * TITLE_LINE_H
+}
+
+function imageTrackYForIndex(i) {
+  return (i - CENTER_SLOT) * getImageSlotH()
+}
+
+function opacityForDistance(d) {
+  if (d === 0) return 1
+  if (d === 1) return 0.38
+  return 0.14
+}
+
+function buildGalleryTracks(titleTrack, imageTrack) {
+  titleTrack.replaceChildren()
+  imageTrack.replaceChildren()
+
   GALLERY_IMAGES.forEach((src, i) => {
-    const img = new Image()
+    const titleEl = document.createElement('span')
+    titleEl.className = 's4-title-item'
+    titleEl.textContent = GALLERY_TITLES[i] ?? `案例 ${i + 1}`
+    titleTrack.appendChild(titleEl)
+
+    const slot = document.createElement('div')
+    slot.className = 's4-image-slot'
+    const img = document.createElement('img')
     img.src = src
-    images[i] = img
+    img.alt = ''
+    img.loading = i < 2 ? 'eager' : 'lazy'
+    slot.appendChild(img)
+    imageTrack.appendChild(slot)
   })
+}
 
-  // Click left/right to navigate
-  document.querySelector('.section-4-left')?.addEventListener('click', () => {
-    currentIdx = (currentIdx - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length
-    fanAngle = 0
-    targetFan = Math.PI * 2
-    updateRedbookText()
-  })
-  document.querySelector('.section-4-right')?.addEventListener('click', () => {
-    currentIdx = (currentIdx + 1) % GALLERY_IMAGES.length
-    fanAngle = 0
-    targetFan = Math.PI * 2
-    updateRedbookText()
-  })
+export function initSection4() {
+  const wrap = document.querySelector('.section-4-wrap')
+  const titleTrack = document.querySelector('.s4-title-track')
+  const imageTrack = document.querySelector('.s4-image-track')
+  if (!wrap || !titleTrack || !imageTrack) return
 
-  function updateRedbookText() {
-    const mark = document.querySelector('.redbook-mark')
-    if (mark) mark.textContent = `${currentIdx + 1} / ${GALLERY_IMAGES.length}`
+  buildGalleryTracks(titleTrack, imageTrack)
+
+  const titleItems = titleTrack.querySelectorAll('.s4-title-item')
+  const imageSlots = imageTrack.querySelectorAll('.s4-image-slot')
+  const mark = document.querySelector('.redbook-mark')
+  const lastIndex = Math.max(0, GALLERY_IMAGES.length - 1)
+
+  const introOffset = () => window.innerHeight * 0.42
+
+  gsap.set(titleTrack, { y: trackYForIndex(0) + introOffset() })
+  gsap.set(imageTrack, { y: imageTrackYForIndex(0) - introOffset() })
+
+  const syncFromTracks = () => {
+    const titleY = gsap.getProperty(titleTrack, 'y')
+    const active = gsap.utils.clamp(0, lastIndex, CENTER_SLOT - titleY / TITLE_LINE_H)
+    const activeRound = Math.round(active)
+
+    titleItems.forEach((el, j) => {
+      const d = Math.abs(j - active)
+      el.classList.toggle('is-active', j === activeRound)
+      gsap.set(el, { opacity: opacityForDistance(Math.min(3, Math.floor(d + 0.35))) })
+    })
+
+    imageSlots.forEach((el, j) => {
+      const d = Math.abs(j - active)
+      el.classList.toggle('is-active', j === activeRound)
+      gsap.set(el, { opacity: opacityForDistance(Math.min(3, Math.floor(d + 0.35))) })
+    })
+
+    if (mark) {
+      mark.textContent = `${String(activeRound + 1).padStart(2, '0')} / ${String(GALLERY_IMAGES.length).padStart(2, '0')}`
+    }
   }
+
+  syncFromTracks()
 
   // Section entry animation
   ScrollTrigger.create({
@@ -65,15 +121,14 @@ export function initSection4() {
     once: true,
     onEnter: () => {
       const redbook = document.querySelector('.redbook')
-      const desc    = document.querySelector('.redbook-desc')
+      const desc = document.querySelector('.redbook-desc')
       const followTxt = document.querySelector('.section-4-text')
       if (redbook) gsap.to(redbook, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out', delay: 0.3 })
-      if (desc)    gsap.to(desc,    { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out', delay: 0.5 })
+      if (desc) gsap.to(desc, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out', delay: 0.5 })
       if (followTxt) gsap.to(followTxt, { opacity: 1, duration: 0.6, delay: 0.4 })
     },
   })
 
-  // Lines
   const lineTop = document.querySelector('.section-4-line-top')
   const lineBot = document.querySelector('.section-4-line-bottom')
   if (lineTop && lineBot) {
@@ -89,42 +144,82 @@ export function initSection4() {
     })
   }
 
-  // Draw loop
-  function draw() {
-    if (!animating) return
-    const W = canvas.width, H = canvas.height
-    ctx.clearRect(0, 0, W, H)
+  const CAROUSEL_START = 0.06
+  const CAROUSEL_INTRO = 0.14
+  const CAROUSEL_DUR = 0.72
 
-    const img = images[currentIdx]
-    if (img?.complete && img.naturalWidth) {
-      fanAngle += (targetFan - fanAngle) * 0.06
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: '.section-4',
+      start: 'top top',
+      end: 'bottom bottom',
+      pin: wrap,
+      scrub: 1,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+    },
+  })
 
-      const cx = W / 2, cy = H / 2
-      const r = Math.min(W, H) * 0.44
+  tl.eventCallback('onUpdate', syncFromTracks)
 
-      ctx.save()
-      ctx.beginPath()
-      ctx.moveTo(cx, cy)
-      ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + fanAngle, false)
-      ctx.closePath()
-      ctx.clip()
+  tl.to(
+    titleTrack,
+    {
+      y: () => trackYForIndex(0),
+      ease: 'power2.out',
+      duration: CAROUSEL_INTRO,
+    },
+    CAROUSEL_START,
+  )
 
-      // fit image
-      const asp = img.naturalWidth / img.naturalHeight
-      let dw = r * 2.2, dh = dw / asp
-      if (dh < r * 2.2) { dh = r * 2.2; dw = dh * asp }
-      ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh)
-      ctx.restore()
+  tl.to(
+    imageTrack,
+    {
+      y: () => imageTrackYForIndex(0),
+      ease: 'power2.out',
+      duration: CAROUSEL_INTRO,
+    },
+    CAROUSEL_START,
+  )
 
-      // border
-      ctx.beginPath()
-      ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + fanAngle, false)
-      ctx.strokeStyle = 'rgba(255,255,255,0.25)'
-      ctx.lineWidth = 1
-      ctx.stroke()
-    }
+  tl.to(
+    titleTrack,
+    {
+      y: () => trackYForIndex(lastIndex),
+      ease: 'none',
+      duration: CAROUSEL_DUR,
+    },
+    CAROUSEL_START + CAROUSEL_INTRO,
+  )
 
-    requestAnimationFrame(draw)
+  tl.to(
+    imageTrack,
+    {
+      y: () => imageTrackYForIndex(lastIndex),
+      ease: 'none',
+      duration: CAROUSEL_DUR,
+    },
+    CAROUSEL_START + CAROUSEL_INTRO,
+  )
+
+  const nudgeCarousel = (delta) => {
+    const st = tl.scrollTrigger
+    if (!st) return
+    const span = st.end - st.start
+    const step = span / (lastIndex + 1)
+    const target = gsap.utils.clamp(st.start, st.end, st.scroll() + delta * step)
+    st.scroll(target)
   }
-  draw()
+
+  document.querySelector('.section-4-left')?.addEventListener('click', () => nudgeCarousel(-1))
+  document.querySelector('.section-4-right')?.addEventListener('click', () => nudgeCarousel(1))
+  document.getElementById('s4-prev-btn')?.addEventListener('click', () => nudgeCarousel(-1))
+  document.getElementById('s4-next-btn')?.addEventListener('click', () => nudgeCarousel(1))
+
+  window.addEventListener('resize', () => {
+    syncFromTracks()
+    ScrollTrigger.refresh()
+  })
+
+  requestAnimationFrame(() => ScrollTrigger.refresh())
 }

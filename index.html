@@ -22,18 +22,22 @@
   <!-- ───── HEADER ───── -->
   <header id="main-header" data-theme="white">
     <div class="header-logo">
-      <img src="https://static.onew.design/oneNew.svg" alt="ONEW" />
+      <img src="https://static.onew.design/logo.svg" alt="ONEW" />
     </div>
     <nav class="header-nav">
-      <a href="#section-2">WORKS</a>
-      <a href="#section-6">CONTACT</a>
+      <a href="#section-0" class="header-nav-menu">Menu</a>
+      <a href="#section-0" class="header-nav-item">HOME首页</a>
+      <a href="#section-2" class="header-nav-item">WORKS案例</a>
+      <a href="#section-1" class="header-nav-item">ABOUT关于</a>
+      <a href="#section-6" class="header-nav-item">CONTACT联系</a>
+
     </nav>
   </header>
 
   <!-- ───── SECTION 0 · HERO ───── -->
   <section id="section-0" class="section-0" data-header-theme="white">
+    <div class="scroll-text-follow">SCROLL TO EXPLORE</div>
     <div class="section-0-warp blue-mask">
-      <div class="scroll-text-follow">SCROLL TO EXPLORE</div>
       <div class="logo-container">
         <img src="https://static.onew.design/oneNew.svg" alt="ONEW" />
       </div>
@@ -45,11 +49,9 @@
     ></video>
   </section>
 
-  <!-- ───── SECTION 1 · ABOUT ───── -->
   <section id="section-1" class="section-1" data-header-theme="black">
     <div class="section-1-tag">/<span style="font-family:'Noto Sans SC'">关于我们</span></div>
-    <div class="section-1-title">creativity</div>
-    <!-- ABOUT 按钮：桌面透明 + hover 蓝，移动端蓝色实心 -->
+    <div class="section-1-title">creativity</div> -->
     <div class="about-btn-wrap">
       <div class="about-btn about-btn-desktop">
         <span>ABOUT 关于</span>
@@ -65,7 +67,6 @@
       </div>
     </div>
 
-    <!-- describe-list：靠右对齐，overflow hidden（让数字在外侧不撑开） -->
     <div class="describe-list">
       <div class="describe-item">
         <span class="describe-num">/ 01</span>
@@ -110,13 +111,12 @@
     </div>
   </section>
 
-  <!-- ───── SECTION 2 · WORKS ───── -->
   <section id="section-2" class="section-2" data-header-theme="black">
     <div class="section-2-wrap">
       <div class="img-warp">
 
-        <!-- 左侧文字 -->
-        <div class="section2-text-left" aria-label="The Work 看作品">
+        <div class="s2-hero-row">
+          <div class="section2-text-left" aria-label="The Work 看作品">
           <span class="s2-text-en">
             <div class="word-wrap">The</div>
             <div class="word-wrap">Work</div>
@@ -124,10 +124,10 @@
           <span class="s2-text-zh"><div class="word-wrap">看作品</div></span>
         </div>
 
-        <!-- 中心主图 -->
-        <img class="expand-image" src="https://static.onew.design/1774511274055_onew.webp" alt="" />
+          <div class="expand-image-stage">
+            <img class="expand-image" src="https://static.onew.design/1774511274055_onew.webp" alt="" />
+          </div>
 
-        <!-- 右侧文字 -->
         <div class="section2-text-right" aria-label="Can Speak 见实力">
           <span class="s2-text-en">
             <div class="word-wrap">Can</div>
@@ -135,15 +135,13 @@
           </span>
           <span class="s2-text-zh"><div class="word-wrap">见实力</div></span>
         </div>
+        </div>
 
-        <!-- 装饰线 -->
         <div class="section-2-line-top"></div>
         <div class="section-2-line-bottom"></div>
 
-        <!-- DISCOVER -->
         <span class="section-2-text">DISCOVER</span>
 
-        <!-- 移动端飞行图片 -->
         <div class="scroll-imgs-mobile">
           <img class="scroll-img-mobile scroll-img-mobile-1"  src="https://static.onew.design/1774511274055_onew.webp" alt="" />
           <img class="scroll-img-mobile scroll-img-mobile-2"  src="https://static.onew.design/1774511286704_onew.webp" alt="" />
@@ -164,7 +162,6 @@
           <img class="scroll-img-mobile scroll-img-mobile-17" src="https://static.onew.design/1774511433990_onew.webp" alt="" />
         </div>
 
-        <!-- 移动端项目名（横向滚动） -->
         <div class="scroll-text-mobile-wrap">
           <div class="scroll-text-mobile-container">
             <span class="scroll-text-mobile scroll-text-mobile-1">Echo-Vista Radar</span>
@@ -188,7 +185,6 @@
           </div>
         </div>
 
-        <!-- 17张飞行缩略图（桌面端） -->
         <img class="scroll-img scroll-img-1"  src="https://static.onew.design/1774511274055_onew.webp" alt="" />
         <img class="scroll-img scroll-img-2"  src="https://static.onew.design/1774511286704_onew.webp" alt="" />
         <img class="scroll-img scroll-img-3"  src="https://static.onew.design/1774511298627_onew.webp" alt="" />
@@ -207,8 +203,8 @@
         <img class="scroll-img scroll-img-16" src="https://static.onew.design/1774511426605_onew.webp" alt="" />
         <img class="scroll-img scroll-img-17" src="https://static.onew.design/1774511433990_onew.webp" alt="" />
 
-        <!-- 项目名窗口（桌面端，箭头 clip-path） -->
-        <div class="scroll-text-window">
+        <div class="scroll-text-window scroll-text-rail">
+          <div class="scroll-text-track">
           <span class="scroll-text scroll-text-1">Echo-Vista Radar</span>
           <span class="scroll-text scroll-text-2">SeeMe Photo</span>
           <span class="scroll-text scroll-text-3">中研颗 Yaku-milling</span>
@@ -227,20 +223,22 @@
           <span class="scroll-text scroll-text-16">MaintricHub - Ai</span>
           <span class="scroll-text scroll-text-17">Zentra - Devsecops</span>
           <span class="scroll-text scroll-text-18">SURFPAD</span>
+          </div>
         </div>
 
-        <!-- 遮罩面板（包含 Section 3） -->
+        <div class="scroll-preview-wrap" aria-hidden="true">
+          <img class="scroll-preview" src="https://static.onew.design/1774511274055_onew.webp" alt="" />
+        </div>
+
         <div class="cover-mask">
 
-          <!-- ─── SECTION 3 · CLIENTS ─── -->
           <section id="section-3" class="section-3" data-header-theme="black">
             <div class="s3-tag">/<span style="font-family:'Noto Sans SC'">我们的客户</span></div>
             <div class="s3-title">Trust</div>
 
-            <!-- 客户评价卡片 -->
-            <div class="list-card-outer">
+            <div class="list-card-outer list-card-slider">
               <div class="list-card-wrap">
-              <div class="list-card-item-wrap">
+              <div class="list-card-item-wrap list-card-track">
 
                 <div class="list-card-item">
                   <div class="card-inner">
@@ -322,17 +320,15 @@
                   </div>
                 </div>
 
-              </div><!-- /list-card-item-wrap -->
-              </div><!-- /list-card-wrap -->
-            </div><!-- /list-card-outer -->
+              </div>
+              </div>
+            </div>
 
-            <!-- 地球（桌面端） -->
             <div class="globe-area">
               <div class="globe-container">
                 <canvas id="globe-canvas"></canvas>
               </div>
             </div>
-            <!-- 地球（移动端） -->
             <div class="globe-area mobile">
               <div class="globe-container">
                 <canvas id="globe-canvas-mobile"></canvas>
@@ -340,55 +336,55 @@
             </div>
           </section>
 
-        </div><!-- /cover-mask -->
+        </div>
 
-      </div><!-- /img-warp -->
-    </div><!-- /section-2-wrap -->
+      </div>
+    </div>
   </section>
 
-  <!-- ───── SECTION 4 · CANVAS GALLERY ───── -->
-  <section id="section-4" class="section-4 cover" data-header-theme="white">
+   <section id="section-4" class="section-4 cover" data-header-theme="white">
     <div class="section-4-wrap">
-      <canvas id="fan-canvas"></canvas>
+      <div class="s4-image-stage" aria-hidden="true">
+        <div class="s4-image-rail">
+          <div class="s4-image-track"></div>
+        </div>
+        <div class="s4-image-ring"></div>
+      </div>
+
       <div class="section-4-line-top"></div>
       <div class="section-4-line-bottom"></div>
 
-      <!-- Redbook 标签 -->
       <div class="redbook">
         <span class="redbook-mark">REDBOOK</span>
-        <span class="redbook-title">高端网站建设 —— 哈斯自动数控机械</span>
+        <div class="s4-title-rail">
+          <div class="s4-title-track"></div>
+        </div>
       </div>
 
-      <!-- 描述文字 -->
       <div class="redbook-desc">
         <span>Haas Automation 是全球领先的数控机床制造商之一。<br/>
         他们的产品以高性价比、高精度、耐用性和良好的重复性著称，广泛应用于机械制造、汽车、航空航天、电子、医疗等多个行业。<br/>
         本次改版的主题体现在两个点：智造、环保。</span>
       </div>
 
-      <!-- FOLLOW US -->
       <span class="section-4-text">FOLLOW US</span>
 
-      <!-- 左右点击区 -->
       <div class="section-4-clickarea">
         <div class="section-4-left"></div>
         <div class="section-4-right"></div>
       </div>
 
-      <!-- 移动端左右导航箭头 -->
       <div class="s4-mobile-nav">
         <img src="https://static.onew.design/cursor-left-white.svg" class="s4-nav-arrow" id="s4-prev-btn" alt="" />
         <img src="https://static.onew.design/cursor-right.svg" class="s4-nav-arrow" id="s4-next-btn" alt="" />
       </div>
 
-      <!-- 跟随鼠标图标（仅桌面） -->
       <div class="follow-icon" id="follow-icon">
         <div class="follow-icon-circle">
           <img src="https://static.onew.design/right.png" class="follow-icon-arrow" alt="" />
         </div>
       </div>
 
-      <!-- 桌面端图片胶片条（当前组，4张） -->
       <div class="img-filmstrip" id="filmstrip-current">
         <img src="https://static.onew.design/1774581109355_onew.webp" class="filmstrip-img" alt="" />
         <img src="https://static.onew.design/1774581124948_onew.webp" class="filmstrip-img" alt="" />
@@ -396,7 +392,6 @@
         <img src="https://static.onew.design/1774581136546_onew.webp" class="filmstrip-img filmstrip-active" alt="" />
       </div>
 
-      <!-- 桌面端图片胶片条（上一组，用于向前翻页过渡） -->
       <div class="img-filmstrip-prev" id="filmstrip-prev">
         <img src="https://static.onew.design/1774581232547_onew.webp" class="filmstrip-prev-img" alt="" />
         <img src="https://static.onew.design/1774581238387_onew.webp" class="filmstrip-prev-img" alt="" />
@@ -404,8 +399,7 @@
         <img src="https://static.onew.design/1774581248883_onew.webp" class="filmstrip-prev-img" alt="" />
       </div>
 
-      <!-- ─── SECTION 5 · LET'S TALK（嵌套在 Section 4 内） ─── -->
-      <section id="section-5" class="section-5" data-header-theme="black">
+      <!--<section id="section-5" class="section-5" data-header-theme="black">
         <div class="lets-talk-top-left">
           <div class="flex-hover-left">
             <img src="https://static.onew.design/right.png" class="right-img" alt="" />
@@ -427,7 +421,6 @@
           <img src="https://static.onew.design/e.png" class="lets-talk-img" alt="" />
           <img src="https://static.onew.design/w.png" class="lets-talk-img" alt="" />
         </div>
-        <!-- 中心星形 -->
         <div class="star-wrap">
           <svg class="star-svg" viewBox="0 0 288 288" xmlns="http://www.w3.org/2000/svg">
             <rect width="288" height="288" fill="#fff"/>
@@ -440,10 +433,9 @@
         </div>
       </section>
 
-    </div><!-- /section-4-wrap -->
+    </div>
   </section>
 
-  <!-- ───── SECTION 6 · FOOTER ───── -->
   <section id="section-6" class="section-6" data-header-theme="white">
     <div class="footer-inner">
       <div class="footer-top">
@@ -478,7 +470,7 @@
         </div>
       </div>
     </div>
-  </section>
+  </section> -->
 
   <script type="module" src="/src/main.js"></script>
 </body>
